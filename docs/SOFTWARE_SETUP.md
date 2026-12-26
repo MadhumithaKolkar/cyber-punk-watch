@@ -68,7 +68,7 @@ void setup() {
 
   display.clearBuffer();
   display.setFont(u8g2_font_6x10_tf);
-  display.drawStr(0, 20, "SMARTWATCH PRO");
+  display.drawStr(0, 20, "cyberpunk-watch-v1");
   display.drawStr(0, 40, "Display OK");
   display.sendBuffer();
 }

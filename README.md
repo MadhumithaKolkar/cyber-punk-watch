@@ -1,6 +1,6 @@
-# SMARTWATCH PRO V1
+# cyberpunk-watch-v1
 
-![The watch worn on a wrist, with an exposed wire frame and an OLED screen showing the time and date](docs/images/smartwatch-pro-v1.jpg)
+![The watch worn on a wrist, with an exposed wire frame and an OLED screen showing the time and date](docs/images/cyberpunk-watch-v1.jpg)
 
 A DIY smartwatch built around the ESP32-C3 SuperMini and a 1.3-inch 128 x 64 OLED display. The firmware is written in the Arduino IDE and gets the time over Wi-Fi.
 

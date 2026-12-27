@@ -52,24 +52,33 @@ No GPIO has been chosen or tested. Avoid GPIO 2 for a button if you can. It is a
 > - Do not leave a charging cell unattended, and do not charge the watch while wearing it.
 > - Stop using a cell that is swollen, damaged, or hot.
 
-### Intended connections (not verified)
+### Connections (not verified)
+
+**LiPo battery to TP4056**
+
+| Battery wire | TP4056 pin |
+|---|---|
+| Red (+) | B+ |
+| Black (-) | B- |
+
+**TP4056 to toggle switch and ESP32**
 
 | From | To |
 |---|---|
-| Battery positive | TP4056 B+ |
-| Battery negative | TP4056 B- |
-| TP4056 OUT+ | SPDT switch, middle terminal (COM) |
-| SPDT switch, one outer terminal | ESP32 power input, **method not yet decided** |
-| SPDT switch, other outer terminal | Not connected |
+| TP4056 OUT+ | Switch middle pin (COM) |
+| Switch outer pin (working side) | ESP32 5V input |
+| Switch other outer pin | Not connected |
 | TP4056 OUT- | ESP32 GND |
+
+The toggle switch is the 3-pin SPDT slide switch listed in [HARDWARE.md](HARDWARE.md#components).
 
 On modules with a protection circuit, take ground from OUT- and not B-. Connecting the ESP32 to B- bypasses the protection.
 
-### Problems to solve first
+### Checks before using this wiring
 
 **1. Input voltage.** A LiPo cell ranges from about 4.2 V when full to about 3.0 V when empty. The ESP32-C3 needs a stable 3.3 V supply. When the 5V pin feeds a linear regulator, the input must stay above 3.3 V plus the regulator's dropout. A raw cell will fall below that before it is empty, and Wi-Fi current peaks make the drop worse.
 
-Options to evaluate:
+The current wiring uses the third option below. The others are alternatives if the regulator is not suitable:
 
 | Option | Consideration |
 |---|---|

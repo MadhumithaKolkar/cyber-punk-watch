@@ -57,14 +57,34 @@ See [docs/HARDWARE.md](docs/HARDWARE.md) for component notes and the list of det
 
 ## Wiring
 
-These display connections have been tested on this build:
+### 1. OLED to ESP32-C3 SuperMini
 
-| OLED pin | ESP32-C3 pin | Function |
-|---|---|---|
-| GND | GND | Ground |
-| VCC | 5V | Power (check your module's rating first) |
-| SCK | GPIO 9 | I2C clock (SCL) |
-| SDA | GPIO 8 | I2C data (SDA) |
+| OLED pin | ESP32-C3 pin |
+|---|---|
+| GND | GND |
+| VCC | 5V (as currently tested) |
+| SCK | GPIO 9 |
+| SDA | GPIO 8 |
+
+SCK is the I2C clock (SCL) and SDA is the I2C data line.
+
+### 2. LiPo battery to TP4056
+
+| Battery wire | TP4056 pin |
+|---|---|
+| Red (+) | B+ |
+| Black (-) | B- |
+
+### 3. TP4056 to toggle switch and ESP32
+
+| From | To |
+|---|---|
+| TP4056 OUT+ | Switch middle pin (COM) |
+| Switch outer pin (working side) | ESP32 5V input |
+| Switch other outer pin | Not connected |
+| TP4056 OUT- | ESP32 GND |
+
+> **Warning:** The display wiring is tested. The battery wiring in tables 2 and 3 has not been electrically verified. Read [Power architecture](#power-architecture) before connecting a battery.
 
 Read [docs/WIRING.md](docs/WIRING.md) before connecting anything. It covers the OLED voltage check and the battery warnings.
 
@@ -85,13 +105,12 @@ Full steps are in [docs/SOFTWARE_SETUP.md](docs/SOFTWARE_SETUP.md). The same upl
 The intended power path is:
 
 ```text
-LiPo cell <-> TP4056 module -> SPDT switch -> power input stage -> ESP32-C3
-                                              (not yet decided)
+LiPo cell <-> TP4056 module -> toggle switch (SPDT) -> ESP32-C3 5V input
 ```
 
 > **Warning: this circuit is not verified. Do not build it as a finished design.**
 >
-> - A LiPo cell varies from about 3.0 V to 4.2 V. Do not assume it can feed the ESP32 5V pin directly.
+> - A LiPo cell varies from about 3.0 V to 4.2 V. Whether it can reliably feed the ESP32 5V input directly depends on the board's regulator, which has not been checked.
 > - Do not connect USB to the ESP32 while the battery circuit is also connected to its 5V pin. USB voltage could reach the battery.
 > - Many TP4056 modules charge at about 1 A, which is too much for most watch-sized cells.
 >

@@ -4,8 +4,6 @@
 
 A DIY smartwatch built around the ESP32-C3 SuperMini and a 1.3-inch 128 x 64 OLED display. The firmware is written in the Arduino IDE and gets the time over Wi-Fi.
 
-This build is based on [SMARTWATCH-PRO-V1 by surajmaru](https://github.com/surajmaru/SMARTWATCH-PRO-V1). It uses different display wiring and a different display library, so **firmware built for the original project will not drive this build's display without changes**. See [Differences from the original](docs/HARDWARE.md#differences-from-the-original-project).
-
 > **Project status: in development.** The display works. Wi-Fi connection is still being debugged, and the battery circuit has not been verified. The firmware sketch has not been added to this repository yet.
 
 ## Contents
@@ -126,7 +124,7 @@ These are ideas, not existing features:
 
 | Document | Contents |
 |---|---|
-| [HARDWARE.md](docs/HARDWARE.md) | Components, differences from the original, open verification items |
+| [HARDWARE.md](docs/HARDWARE.md) | Components and open verification items |
 | [WIRING.md](docs/WIRING.md) | Display wiring, GPIO notes, battery safety |
 | [SOFTWARE_SETUP.md](docs/SOFTWARE_SETUP.md) | IDE setup, test sketches, Wi-Fi and time settings |
 | [CONTRIBUTING.md](docs/CONTRIBUTING.md) | How to report results and submit changes |
@@ -137,12 +135,9 @@ Contributions are welcome, especially measurements that settle an [open verifica
 
 ## Credits
 
-- [surajmaru](https://github.com/surajmaru/SMARTWATCH-PRO-V1) (LOGICSURU), creator of the original SMARTWATCH PRO V1
 - [olikraus](https://github.com/olikraus/u8g2), author of the U8g2 display library
 - [Espressif](https://github.com/espressif/arduino-esp32), maintainer of the ESP32 Arduino core
 
 ## License
 
 The contents of this repository are released under the [MIT License](LICENSE).
-
-As of December 2026, the original project does not include a license. Its code, images, and firmware are not covered by this repository's license and are linked here rather than copied. Ask the original author for permission before reusing them.

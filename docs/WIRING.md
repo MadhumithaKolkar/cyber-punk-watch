@@ -26,7 +26,7 @@ This display worked with VCC connected to 5V. That does not mean every 1.3-inch 
 - Confirm that your module accepts 5 V. If it is rated for 3.3 V only, use the 3V3 pin.
 - Confirm that SDA and SCL are not pulled up to 5 V. ESP32-C3 GPIOs are not 5 V tolerant, and a display that appears to work can still be overstressing them.
 
-The measurement is described in [HARDWARE.md, item 7](HARDWARE.md#open-verification-items). The original project powers its display from 3.3 V.
+The measurement is described in [HARDWARE.md, item 7](HARDWARE.md#open-verification-items).
 
 ### Notes on GPIO 8 and GPIO 9
 
@@ -41,7 +41,7 @@ This wiring works on the current build. If the board starts unreliably, disconne
 
 ## Button or touch sensor
 
-No GPIO has been chosen or tested. The original project uses GPIO 2 for a button and GPIO 3 for a touch sensor. If you follow it, note that GPIO 2 is also a strapping pin, so holding the button during reset may affect startup.
+No GPIO has been chosen or tested. Avoid GPIO 2 for a button if you can. It is also a strapping pin, so holding the button during reset may affect startup.
 
 ## Battery and power
 
@@ -79,7 +79,7 @@ Options to evaluate:
 
 **2. USB and battery connected together.** On many boards, the 5V pin is connected to USB power. If USB is plugged into the ESP32 while the switch is on, 5 V may flow back through OUT+ to the cell, outside the charger's control. Until this is resolved, disconnect the battery circuit before connecting USB to the ESP32.
 
-**3. Charge current.** Many TP4056 modules are set to about 1 A with a 1.2 kΩ PROG resistor. A common LiPo guideline is no more than 1C, or 1 A for a 1000 mAh cell, but the cell's datasheet takes priority. For example, 1 A into a 110 mAh cell, the size shown in the original project's diagram, is about 9C. Change the PROG resistor to suit your cell before charging it.
+**3. Charge current.** Many TP4056 modules are set to about 1 A with a 1.2 kΩ PROG resistor. A common LiPo guideline is no more than 1C, or 1 A for a 1000 mAh cell, but the cell's datasheet takes priority. For example, 1 A into a 110 mAh cell is about 9C. Change the PROG resistor to suit your cell before charging it.
 
 **4. Using the watch while charging.** A basic TP4056 module has no power path management. The watch's load can prevent the charger from detecting the end of the charge. Switch the watch off while charging.
 

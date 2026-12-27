@@ -1,6 +1,6 @@
 # Hardware
 
-This document describes the parts used in this build, how it differs from the original project, and what still needs to be verified. For connections, see [WIRING.md](WIRING.md).
+This document describes the parts used in this build and what still needs to be verified. For connections, see [WIRING.md](WIRING.md).
 
 ## Components
 
@@ -16,28 +16,6 @@ This document describes the parts used in this build, how it differs from the or
 SuperMini boards are made by several manufacturers and their parts vary. Check the markings on your own board rather than relying on a generic pinout or datasheet.
 
 There is no external real-time clock (RTC) in this build.
-
-## Differences from the original project
-
-This comparison uses the [original README and its wiring diagrams](https://github.com/surajmaru/SMARTWATCH-PRO-V1). The original firmware source is no longer in its current file tree, so the software details come from sketches in its public commit history. The current prebuilt firmware may differ.
-
-| Item | Original project | This build |
-|---|---|---|
-| OLED SDA | GPIO 5 | GPIO 8 |
-| OLED SCL | GPIO 4 | GPIO 9 |
-| OLED power | 3.3V pin | 5V pin |
-| Display library | Adafruit GFX and Adafruit SH110X | U8g2 |
-| Push button | GPIO 2 | Not assigned |
-| Touch sensor | GPIO 3 (TTP223 in the diagram) | Not assigned |
-| Power switch | Listed as a toggle switch, not shown in the diagrams | SPDT slide switch |
-| Battery connection | Battery and ESP32 5V pin both joined at TP4056 B+ | Intended to use OUT+ and OUT-, not verified |
-| Firmware distribution | Prebuilt, through a web flasher | Arduino sketch, not yet published here |
-
-### What this means
-
-- **The original prebuilt firmware does not match this wiring.** Its author states that it only works with the connections in the original diagram. To use it, you would need to rewire the display to match.
-- **Do not copy the original battery wiring.** In the diagrams, the ESP32 is supplied from B+ and B- instead of OUT+ and OUT-. On modules with a protection circuit, this bypasses protection for the load.
-- **Features of the original are not features of this build.** Weather, games, phone notifications, music controls, and the companion app belong to the original project.
 
 ## Open verification items
 

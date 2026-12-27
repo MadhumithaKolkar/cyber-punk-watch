@@ -39,5 +39,3 @@ Do not run tests that short, overcharge, or over-discharge a LiPo cell.
 ## Licensing
 
 Contributions are released under this repository's [MIT License](../LICENSE). Only submit work that you have the right to share.
-
-The original [SMARTWATCH-PRO-V1](https://github.com/surajmaru/SMARTWATCH-PRO-V1) project had no license as of December 2026. Do not copy its code, images, or firmware here without its author's permission.
